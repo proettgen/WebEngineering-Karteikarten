@@ -38,6 +38,7 @@ import { useRouter } from 'next/navigation';
 import { cardAndFolderService } from '@/services/cardAndFolderService';
 import { analyticsService } from '@/services/analyticsService';
 import { Card } from '@/database/cardTypes';
+import { countLearningBoxes } from './learningBoxes';
 import { useEnhancedError } from './useEnhancedError';
 import type { 
   LearningModeStep, 
@@ -161,18 +162,9 @@ export const useLearningMode = (): UseLearningModeReturn => {
       const folderCards = response.data?.cards || [];
       setCards(folderCards);
       
-      // Calculate box counts (learning levels 0-4, but only show 0-3)
-      // Level 4 is the invisible "mastered" level
-      const counts: BoxCount[] = [];
-      for (let level = 0; level <= 3; level++) {
-        const count = folderCards.filter(card => card.currentLearningLevel === level).length;
-        counts.push({ level, count });
-      }
+      const { counts, masteredCount } = countLearningBoxes(folderCards);
       setBoxCounts(counts);
-      
-      // Calculate mastered cards count (Level 4 - invisible)
-      const masteredCardsCount = folderCards.filter(card => card.currentLearningLevel === 4).length;
-      setMasteredCount(masteredCardsCount);
+      setMasteredCount(masteredCount);
     };
 
     lastOperationRef.current = operation;

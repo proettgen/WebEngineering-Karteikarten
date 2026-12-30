@@ -10,6 +10,7 @@ on:
 
 jobs:
   build:
+    name: Backend quality
     defaults:
       run:
         working-directory: Backend
@@ -19,11 +20,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "lts/*"
+          node-version: "22"
           cache: "npm"
+          cache-dependency-path: Backend/package-lock.json
 
       - name: Install Packages
-        run: npm ci --force
+        run: npm ci
 
       - name: Lint
         run: npm run lint
@@ -31,8 +33,15 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Test
-        run: npm run test:once
+      - name: Test and enforce coverage thresholds
+        run: npm run test:coverage
+
+      - name: Upload Coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: Backend/coverage/
 
       - name: Build
         run: npm run build
@@ -41,4 +50,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build
-          path: dist/*
+          path: Backend/dist/

@@ -3,9 +3,18 @@ name: Build Frontend
 on:
   push:
     paths: "Frontend/**"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      pages-artifact:
+        description: Upload the checked build for GitHub Pages deployment.
+        type: boolean
+        default: false
 jobs:
   build:
+    name: Frontend quality
     defaults:
       run:
         working-directory: Frontend
@@ -17,7 +26,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
+          cache-dependency-path: Frontend/package-lock.json
       - name: Install Packages
-        run: npm ci --force
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm run test:once
       - name: Build
         run: npm run build
+      - name: Upload Pages artifact
+        if: ${{ inputs.pages-artifact }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: Frontend/out

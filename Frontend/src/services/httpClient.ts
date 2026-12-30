@@ -28,7 +28,7 @@ export const request = async <T>(
     if (!res.ok) {
       let errorDetail = await res.text();
       try {
-        errorDetail = JSON.stringify(await res.json());
+        errorDetail = JSON.stringify(JSON.parse(errorDetail));
       } catch {
         // Ignore JSON parsing error, use text response
       }
