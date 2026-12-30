@@ -2,7 +2,7 @@
 
 - Source: `sqm-baseline` (`fe1759044ab4fe40e5e8b53b1eaed6e37fb747a2`, local `main`). The measurement adds only the coverage harness, not changes to production code or tests.
 - Environment: Windows, Node 22.22.0, npm 10.9.4, Vitest/V8 provider 3.0.8 (the Vitest version already present in the baseline lockfile).
-- From `Backend`: `npm ci`, then `npm run test:coverage`. Both commands succeeded without `--force`.
+- From `Backend`: `npm ci`, then `npm run test:coverage`. Both commands succeeded without `--force`. The tooling, metric definitions and aggregation are described in the [measurement method](./measurement-method.md).
 - 52/52 backend tests passed across 10 files. Vitest wall time: 1.01 s; reported test execution time: 53 ms. This is a single local run, not a performance benchmark.
 - Frontend: no test runner or tests configured.
 - Baseline CI: backend install (`--force`), lint, typecheck, test without coverage, build, build upload; frontend build workflow installed (`--force`) and built, with no PR trigger; frontend publish installed, built, configured Pages, uploaded and deployed without lint/test.
