@@ -75,7 +75,7 @@ Implementation evidence and decisions: [SQM implementation log](./docs/sqm/imple
 
 ## P2 – Optional (only if time remains; a short paragraph in the paper)
 
-- [ ] **P2-1 Mutation testing** with Stryker (`@stryker-mutator/vitest-runner`) on `src/services` only → mutation score before/after. Very strong argument against "coverage illusion", but time-consuming.
+- [x] **P2-1 Mutation testing** with Stryker (`@stryker-mutator/vitest-runner`) on `src/services` only → mutation score before/after. Very strong argument against "coverage illusion", but time-consuming.
 
 ## Explicitly NOT in scope
 

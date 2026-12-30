@@ -1,6 +1,6 @@
 # SQM follow-up measurement (2026-12-30)
 
-Same backend coverage tool, scope, commands and local environment as [the baseline](./baseline-metrics.md). Frontend tests used Vitest 3.2.7. These timings describe one run each and are not performance claims.
+Same backend coverage tool, scope, commands and local environment as [the baseline](./baseline-metrics.md); see the [measurement method](./measurement-method.md) for tool details and metric definitions. Frontend tests used Vitest 3.2.7. These timings describe one run each and are not performance claims.
 
 | Measure | Before | After |
 |---|---:|---:|
@@ -13,6 +13,7 @@ Same backend coverage tool, scope, commands and local environment as [the baseli
 | Gate-scope backend statements / lines | 28.56% (469/1,642) | 87.77% (1,443/1,644; +59.21 pp) |
 | Gate-scope backend branches | 80.00% (48/60) | 73.88% (215/291; -6.12 pp) |
 | Gate-scope backend functions | 37.50% (9/24) | 100.00% (53/53) |
+| Mutation score, `src/services` ([details](./mutation-testing.md)) | 10.39% (96 killed of 924 valid) | 59.68% (552 killed of 925 valid) |
 
 | File | Statements % | Branches % | Functions % | Lines % |
 |---|---:|---:|---:|---:|

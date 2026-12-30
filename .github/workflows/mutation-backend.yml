@@ -1,0 +1,41 @@
+name: Backend Mutation Testing
+
+# Report-only: the mutation score is published as an artifact and is not a required check.
+on:
+  push:
+    paths:
+      - "Backend/src/services/**"
+      - "Backend/tests/**"
+      - "Backend/stryker.config.json"
+    branches: [SQM-Paper-Implementation]
+  workflow_dispatch:
+
+jobs:
+  mutation:
+    name: Backend mutation score
+    defaults:
+      run:
+        working-directory: Backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: Backend/package-lock.json
+
+      - name: Install Packages
+        run: npm ci
+
+      - name: Run Stryker
+        run: npm run test:mutation
+
+      - name: Upload Mutation Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-mutation-report
+          path: Backend/reports/mutation/
