@@ -3,9 +3,9 @@ name: Build Backend
 on:
   push:
     paths: "Backend/**"
-    branches: "main"
+    branches: [main, SQM-Paper-Implementation]
   pull_request:
-    branches: "main"
+    branches: [main]
   workflow_dispatch:
 
 jobs:
