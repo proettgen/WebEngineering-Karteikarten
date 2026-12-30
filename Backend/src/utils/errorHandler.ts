@@ -13,11 +13,8 @@ const handleOperationalError = (err: AppError, res: Response): void => {
 // Explicitly typed with ErrorRequestHandler and ensuring a void return type
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const globalErrorHandler: ErrorRequestHandler = (err, req, res, next) => {
-    // Ensure 'err' can be an instance of AppError or a generic Error
-    const error = err instanceof AppError ? err : new AppError( (err as Error).message || 'An unexpected error occurred', 500);
-
-    if (error.isOperational) {
-        handleOperationalError(error, res);
+    if (err instanceof AppError && err.isOperational) {
+        handleOperationalError(err, res);
     } else {
         // For non-operational errors, log them (especially in development)
         // and send a generic message to the client.

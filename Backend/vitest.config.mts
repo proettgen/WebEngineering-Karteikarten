@@ -2,10 +2,14 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    // ... other Vitest configurations
-    setupFiles: ['./tests/vitest.setup.ts'], // Corrected path
-    // You might also need to exclude the test file itself from direct setup,
-    // though usually setupFiles runs before any test files.
-    // However, if your authService.test.ts also sets process.env.JWT_SECRET, you should remove that line from the test file.
+    setupFiles: ['./tests/vitest.setup.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/{services,controllers,validation,middleware,utils}/**/*.ts'],
+      reporter: ['text', 'json-summary', 'html'],
+      thresholds: {
+        'src/{services,validation}/**/*.ts': { lines: 80, branches: 70 },
+      },
+    },
   },
 });

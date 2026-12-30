@@ -15,6 +15,11 @@ import { db } from '../db/index';
 import { cards, folders } from '../../drizzle/schema';
 import { eq, and, ilike, sql, desc, asc } from 'drizzle-orm';
 
+const matchTags = (tags: string) => {
+    const values = tags.split(',').map(tag => sql`${tag.trim()}`);
+    return sql`${cards.tags} && ARRAY[${sql.join(values, sql`, `)}]::text[]`;
+};
+
 /**
  * Retrieves cards with advanced filtering, sorting, and pagination
  *
@@ -40,9 +45,7 @@ export const getAllCards = async (filter: CardServiceFilter): Promise<{ cards: C
         }
         
         if (filter.tags) {
-            const tagList = filter.tags.split(',').map(tag => tag.trim());
-            // PostgreSQL array overlap operator
-            conditions.push(sql`${cards.tags} && ${tagList}`);
+            conditions.push(matchTags(filter.tags));
         }
 
         // Combine conditions with AND
@@ -312,9 +315,7 @@ export const getUserCards = async (userId: string, filter: CardServiceFilter): P
         }
         
         if (filter.tags) {
-            const tagList = filter.tags.split(',').map(tag => tag.trim());
-            // PostgreSQL array overlap operator
-            conditions.push(sql`${cards.tags} && ${tagList}`);
+            conditions.push(matchTags(filter.tags));
         }
 
         // Combine conditions with AND

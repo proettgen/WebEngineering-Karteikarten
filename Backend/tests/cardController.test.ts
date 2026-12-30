@@ -26,6 +26,8 @@ vi.mock('../src/services/folderService', () => ({
 
 // Import der gemockten Services
 import * as cardService from '../src/services/cardService'
+import { verifyFolderOwnership } from '../src/services/folderService'
+import { AppError } from '../src/utils/AppError'
 
 describe('Card Controller', () => {
   // Mock AuthenticatedRequest, Response und NextFunction
@@ -61,6 +63,15 @@ describe('Card Controller', () => {
   })
 
   describe('getAllCards', () => {
+    it('forwards a 403 without listing cards from an unowned folder', async () => {
+      mockRequest.query = { folderId: '00000000-0000-4000-8000-000000000001' }
+      vi.mocked(verifyFolderOwnership).mockResolvedValue(false)
+      await cardController.getAllCards(mockRequest as AuthenticatedRequest, mockResponse as Response, mockNext)
+      expect(mockNext).toHaveBeenCalledWith(expect.objectContaining({ statusCode: 403 }))
+      expect(vi.mocked(mockNext).mock.calls[0][0]).toBeInstanceOf(AppError)
+      expect(cardService.getUserCards).not.toHaveBeenCalled()
+    })
+
     it('should return cards with default pagination when no query params provided', async () => {
       // Arrange
       const mockCards = [
@@ -124,6 +135,15 @@ describe('Card Controller', () => {
       })
 
       expect(mockNext).not.toHaveBeenCalled()
+    })
+
+    it('forwards a 404 without sending a success response when the card is absent', async () => {
+      mockRequest.params = { id: '00000000-0000-4000-8000-000000000001' }
+      vi.mocked(cardService.getUserCard).mockResolvedValue(null)
+      await cardController.getCardById(mockRequest as AuthenticatedRequest, mockResponse as Response, mockNext)
+      expect(vi.mocked(mockNext).mock.calls[0][0]).toBeInstanceOf(AppError)
+      expect(mockNext).toHaveBeenCalledWith(expect.objectContaining({ statusCode: 404 }))
+      expect(mockResponse.json).not.toHaveBeenCalled()
     })
   })
 })

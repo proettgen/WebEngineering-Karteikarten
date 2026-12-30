@@ -23,6 +23,7 @@ vi.mock('../src/services/folderService', () => ({
 
 // Import der gemockten Services
 import * as folderService from '../src/services/folderService'
+import { AppError } from '../src/utils/AppError'
 
 describe('Folder Controller', () => {
   // Mock AuthenticatedRequest, Response und NextFunction
@@ -125,6 +126,18 @@ describe('Folder Controller', () => {
       // Assert
       expect(mockNext).toHaveBeenCalledWith(mockError)
       expect(mockResponse.status).not.toHaveBeenCalled()
+    })
+
+    it('returns 204 only when an owned folder was deleted', async () => {
+      mockRequest.params = { id: '00000000-0000-4000-8000-000000000001' }
+      vi.mocked(folderService.deleteUserFolder).mockResolvedValueOnce(true).mockResolvedValueOnce(false)
+      await folderController.deleteFolder(mockRequest as AuthenticatedRequest, mockResponse as Response, mockNext)
+      expect(mockResponse.status).toHaveBeenCalledWith(204)
+      expect(mockNext).not.toHaveBeenCalled()
+      await folderController.deleteFolder(mockRequest as AuthenticatedRequest, mockResponse as Response, mockNext)
+      expect(vi.mocked(mockNext).mock.calls[0][0]).toBeInstanceOf(AppError)
+      expect(mockNext).toHaveBeenCalledWith(expect.objectContaining({ statusCode: 404 }))
+      expect(mockResponse.status).toHaveBeenCalledTimes(1)
     })
   })
 })
