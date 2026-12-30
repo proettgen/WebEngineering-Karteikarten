@@ -43,7 +43,12 @@ Same backend coverage tool, scope, commands and local environment as [the baseli
 - Both lockfiles installed using `npm ci` without `--force`. Backend lint (0 errors, 1 pre-existing warning), typecheck, coverage and build passed; frontend lint, tests and static export passed.
 - Configured backend CI stages: install, lint, typecheck, coverage with thresholds, coverage artifact, build, build artifact. Frontend PR CI: install, lint, tests, static build with built-in type checking. Pages deploys the artifact from that same checked build. `actionlint` passed all workflows.
 - The full backend suite passed both gates. Running `npm run test:coverage -- tests/validation.test.ts` passed its 10 tests but exited 1: the combined gate scope had 17.88% lines, below 80%. This distinguishes the coverage gate from a green test command.
-- The active [GitHub ruleset](https://github.com/proettgen/WebEngineering-Karteikarten/rules/30895810) requires a PR with both GitHub Actions checks on `main`. The ruleset was read back via API and browser; hosted CI and deploy execution were not measured in this local follow-up.
+- The active [GitHub ruleset](https://github.com/proettgen/WebEngineering-Karteikarten/rules/30895810) requires a PR with both GitHub Actions checks on `main`. The ruleset was read back via API and browser.
+- Hosted CI on `ubuntu-latest` for the pushed branch `SQM-Paper-Implementation` at `ea4396f`:
+  - [Build Backend](https://github.com/proettgen/WebEngineering-Karteikarten/actions/runs/52773680959) ("Backend quality"): success.
+  - [Build Frontend](https://github.com/proettgen/WebEngineering-Karteikarten/actions/runs/52773681056) ("Frontend quality"): success.
+  - [Backend Mutation Testing](https://github.com/proettgen/WebEngineering-Karteikarten/actions/runs/52773681378): success. It reproduced the local mutation score exactly (59.68 %, identical per-file counts) in 3 min 40 s.
+  - The Pages deploy was not executed, because it only runs from `main`.
 
 ## Interpretation and limits
 
